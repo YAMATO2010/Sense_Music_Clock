@@ -15,6 +15,7 @@ import jp.gr.java_conf.SenseMusicClock.Music.Data.FileItem
 import jp.gr.java_conf.SenseMusicClock.Music.Data.Playlists.PlaylistItem
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
+import java.util.Locale
 import java.util.UUID
 import java.util.concurrent.ThreadLocalRandom
 
@@ -78,7 +79,7 @@ object LocalMusicFetcher {
             )
         }
 
-        val volumeName = normalized.substring(0, separatorIndex).trim()
+        val volumeName = normalized.substring(0, separatorIndex).trim().lowercase(Locale.ROOT)
         val relativePath = normalized.substring(separatorIndex + 1)
             .removePrefix("/")
             .trimEnd('/')
